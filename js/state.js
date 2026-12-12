@@ -217,7 +217,8 @@ export function renderWorkflowTrackerHtml(steps, currentStep) {
           ${Math.min(currentStep, steps.length)}/${steps.length} Tasks Active/Done
         </span>
       </div>
-      <div class="grid grid-cols-5 gap-1">
+      <div class="overflow-x-auto pb-1">
+        <div class="grid grid-cols-5 gap-1 min-w-[440px]">
         ${steps.map((step, idx) => {
           const done = idx + 1 < currentStep || currentStep === steps.length;
           const current = idx + 1 === currentStep && currentStep < steps.length;
@@ -239,6 +240,7 @@ export function renderWorkflowTrackerHtml(steps, currentStep) {
             </div>
           `;
         }).join("")}
+        </div>
       </div>
     </div>
   `;

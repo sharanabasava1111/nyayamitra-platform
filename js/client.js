@@ -430,8 +430,8 @@ function renderCasesTab() {
         </div>
 
         <!-- 5-Stage Visual Timeline -->
-        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-          <div class="grid grid-cols-5 gap-1">
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 overflow-x-auto">
+          <div class="grid grid-cols-5 gap-1 min-w-[420px]">
             ${c.steps.map((step, idx) => {
               const done = idx + 1 <= c.currentStep;
               const current = idx + 1 === c.currentStep;

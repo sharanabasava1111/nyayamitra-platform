@@ -15,12 +15,12 @@
 
   <!-- Global Persistent Top Navigation Bar -->
   <header class="sticky top-0 z-40 glass-nav">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-h-16 py-2 flex items-center justify-between gap-2">
       <!-- Brand Logo -->
-      <div class="flex items-center gap-3 cursor-pointer" data-nav-view="auth">
-        <img src="./assets/nyayamitra-logo.svg" alt="NyayaMitra Logo" class="w-10 h-10 rounded-xl shadow-md ring-1 ring-amber-400/50 shrink-0">
-        <div>
-          <span class="text-lg font-extrabold tracking-tight text-white block leading-none" data-i18n="brandName">NyayaMitra</span>
+      <div class="flex items-center gap-2 sm:gap-3 cursor-pointer min-w-0" data-nav-view="auth">
+        <img src="./assets/nyayamitra-logo.svg" alt="NyayaMitra Logo" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl shadow-md ring-1 ring-amber-400/50 shrink-0">
+        <div class="min-w-0">
+          <span class="text-base sm:text-lg font-extrabold tracking-tight text-white block leading-none truncate" data-i18n="brandName">NyayaMitra</span>
           <span class="text-[11px] font-semibold text-amber-300 hidden sm:block mt-0.5" data-i18n="brandTagline">Unified Civic Legal-Tech Platform</span>
         </div>
       </div>
@@ -34,24 +34,24 @@
       </nav>
 
       <!-- Right Controls: 4-Language Toggle + Notifications + Audit + User CTA -->
-      <div class="flex items-center gap-2 sm:gap-2.5">
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
         <!-- 4-Language Toggle Switcher -->
         <div class="inline-flex items-center bg-white border border-amber-400/40 rounded-xl p-0.5 shadow-sm" role="group" aria-label="Language Switcher">
-          <button data-lang-btn="en" class="px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold transition-all duration-150">EN</button>
-          <button data-lang-btn="kn" class="px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold transition-all duration-150">ಕನ್ನಡ</button>
-          <button data-lang-btn="te" class="px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold transition-all duration-150">తెలుగు</button>
-          <button data-lang-btn="hi" class="px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold transition-all duration-150">हिन्दी</button>
+          <button data-lang-btn="en" class="px-1.5 sm:px-2.5 py-1 rounded-lg text-[10px] sm:text-xs font-bold transition-all duration-150">EN</button>
+          <button data-lang-btn="kn" class="px-1.5 sm:px-2.5 py-1 rounded-lg text-[10px] sm:text-xs font-bold transition-all duration-150">ಕನ್ನಡ</button>
+          <button data-lang-btn="te" class="px-1.5 sm:px-2.5 py-1 rounded-lg text-[10px] sm:text-xs font-bold transition-all duration-150">తెలుగు</button>
+          <button data-lang-btn="hi" class="px-1.5 sm:px-2.5 py-1 rounded-lg text-[10px] sm:text-xs font-bold transition-all duration-150">हिन्दी</button>
         </div>
 
         <!-- Audit Log & Security Trail Button -->
-        <button id="nav-audit-btn" type="button" title="Security & Audit Log" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-amber-300 transition shadow-sm" aria-label="Security Audit Log">
+        <button id="nav-audit-btn" type="button" title="Security & Audit Log" class="p-1.5 sm:p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-amber-300 transition shadow-sm" aria-label="Security Audit Log">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
           </svg>
         </button>
 
         <!-- Notifications Bell -->
-        <button id="nav-notif-btn" type="button" title="Notifications" class="relative p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white transition shadow-sm" aria-label="Notifications">
+        <button id="nav-notif-btn" type="button" title="Notifications" class="relative p-1.5 sm:p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white transition shadow-sm" aria-label="Notifications">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
           </svg>

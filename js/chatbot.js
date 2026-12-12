@@ -43,7 +43,7 @@ export function initChatbot() {
 
   root.innerHTML = `
     <!-- Floating Chat Drawer -->
-    <div id="nm-chat-drawer" class="hidden fixed bottom-20 right-5 z-50 w-[92vw] max-w-sm bg-white rounded-2xl border border-slate-300 shadow-2xl overflow-hidden flex flex-col">
+    <div id="nm-chat-drawer" class="hidden fixed bottom-20 inset-x-3 sm:inset-x-auto sm:right-5 z-50 sm:w-96 bg-white rounded-2xl border border-slate-300 shadow-2xl overflow-hidden flex flex-col">
       <!-- Header -->
       <div class="bg-[#0B132B] text-white px-4 py-3.5 flex items-center justify-between border-b-2 border-amber-500">
         <div class="flex items-center gap-2.5">
@@ -59,7 +59,7 @@ export function initChatbot() {
       </div>
 
       <!-- Messages -->
-      <div id="nm-chat-messages" class="p-3.5 space-y-2.5 h-72 overflow-y-auto bg-slate-50 text-xs"></div>
+      <div id="nm-chat-messages" class="p-3.5 space-y-2.5 h-60 sm:h-72 overflow-y-auto bg-slate-50 text-xs"></div>
 
       <!-- Quick Enquiry Chips -->
       <div class="px-3 py-2 bg-white border-t border-slate-200 flex items-center gap-1.5 overflow-x-auto">
