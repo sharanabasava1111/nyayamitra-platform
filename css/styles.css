@@ -1,0 +1,151 @@
+/* NyayaMitra — High-Contrast Civic Legal-Tech Design System */
+:root {
+  --nm-navy: #0B132B;
+  --nm-navy-light: #1C2541;
+  --nm-amber: #B45309;
+  --nm-amber-bright: #D97706;
+  --nm-slate: #334155;
+  --nm-bg: #E6ECF5;
+  --nm-border: #CBD5E1;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 17px;
+}
+
+@media (max-width: 640px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Inter', 'Noto Sans Devanagari', 'Noto Sans Kannada', 'Noto Sans Telugu', system-ui, -apple-system, sans-serif;
+  line-height: 1.55;
+  background-color: var(--nm-bg);
+  background-image:
+    radial-gradient(circle at 8% 12%, rgba(30, 64, 175, 0.14) 0%, transparent 42%),
+    radial-gradient(circle at 92% 18%, rgba(217, 119, 6, 0.13) 0%, transparent 40%),
+    radial-gradient(circle at 50% 90%, rgba(15, 118, 110, 0.10) 0%, transparent 48%),
+    linear-gradient(180deg, #DFE7F2 0%, #EDF2F8 52%, #E5ECF6 100%);
+  background-attachment: fixed;
+  color: var(--nm-navy);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* High-Contrast Crisp Cards */
+.civic-card {
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  box-shadow: 0 4px 14px rgba(11, 19, 43, 0.07), 0 1px 3px rgba(11, 19, 43, 0.05);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.civic-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(11, 19, 43, 0.12);
+  border-color: #94A3B8;
+}
+
+.glass-nav {
+  background: linear-gradient(90deg, #091128 0%, #162447 55%, #1E2952 100%);
+  backdrop-filter: blur(16px);
+  border-top: 3px solid #F59E0B;
+  border-bottom: 1px solid rgba(251, 191, 36, 0.35);
+  box-shadow: 0 6px 24px rgba(9, 17, 40, 0.22);
+}
+
+/* Deep Midnight Navy & Royal Indigo Hero Pattern */
+.civic-grid-bg {
+  background-color: #091128;
+  background-image:
+    radial-gradient(at 14% 18%, rgba(245, 158, 11, 0.28) 0px, transparent 52%),
+    radial-gradient(at 88% 82%, rgba(56, 189, 248, 0.22) 0px, transparent 52%),
+    linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(30, 41, 82, 0.92) 100%),
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Modal & Drawer Animations */
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal {
+  animation: modalFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Toast Notification */
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-toast {
+  animation: toastSlideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Anti-Capture & Timed Secure Case Field */
+.secure-no-capture {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.secure-blur {
+  filter: blur(8px);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Print styling for Draft Preview */
+@media print {
+  .secure-no-capture {
+    display: none !important;
+  }
+  body * {
+    visibility: hidden;
+  }
+  #printable-draft, #printable-draft * {
+    visibility: visible;
+  }
+  #printable-draft {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 24px;
+    background: white;
+  }
+}

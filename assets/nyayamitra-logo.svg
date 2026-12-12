@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="nmShield" x1="12" y1="8" x2="108" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B132B"/>
+      <stop offset="55%" stop-color="#1E2952"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="nmGold" x1="25" y1="20" x2="95" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer Shield -->
+  <path d="M60 6L16 22V56C16 83.5 34.8 106.8 60 114C85.2 106.8 104 83.5 104 56V22L60 6Z" fill="url(#nmShield)" stroke="url(#nmGold)" stroke-width="3.5"/>
+  <!-- Inner Shield Accent -->
+  <path d="M60 14L23 27.5V55.5C23 79 39 98.8 60 105.5C81 98.8 97 79 97 55.5V27.5L60 14Z" stroke="rgba(251,191,36,0.28)" stroke-width="1.5"/>
+  <!-- Top Crown Dot -->
+  <circle cx="60" cy="27" r="4" fill="url(#nmGold)"/>
+  <!-- Central Pillar -->
+  <path d="M60 32V84" stroke="url(#nmGold)" stroke-width="4" stroke-linecap="round"/>
+  <!-- Pedestal Base -->
+  <path d="M44 84H76M49 90H71" stroke="url(#nmGold)" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Balance Beam -->
+  <path d="M33 44H87" stroke="url(#nmGold)" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Left Scale -->
+  <path d="M35 44L27 64H43L35 44Z" stroke="url(#nmGold)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M26 64C26 69 30 72 35 72C40 72 44 69 44 64H26Z" fill="url(#nmGold)"/>
+  <!-- Right Scale -->
+  <path d="M85 44L77 64H93L85 44Z" stroke="url(#nmGold)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M76 64C76 69 80 72 85 72C90 72 94 69 94 64H76Z" fill="url(#nmGold)"/>
+</svg>

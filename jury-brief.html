@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>NyayaMitra — Jury Brief</title>
+  <style>
+    @page { size: A4; margin: 14mm 15mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: #0B132B;
+      background: #FFFFFF;
+      line-height: 1.42;
+      font-size: 11px;
+    }
+    .header {
+      background: #0B132B;
+      color: #FFFFFF;
+      padding: 16px 20px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      border-left: 6px solid #D97706;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(217, 119, 6, 0.22);
+      color: #FCD34D;
+      border: 1px solid rgba(252, 211, 77, 0.4);
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+    .header h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; }
+    .header p { color: #CBD5E1; font-size: 11px; margin-top: 4px; }
+    .section-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #B45309;
+      margin: 12px 0 6px;
+      border-bottom: 1.5px solid #E2E8F0;
+      padding-bottom: 3px;
+    }
+    .overview {
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 11px;
+      color: #1E293B;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .card {
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #FFFFFF;
+    }
+    .card h3 {
+      font-size: 12px;
+      font-weight: 800;
+      color: #0B132B;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .tag {
+      font-size: 9px;
+      background: #FEF3C7;
+      color: #92400E;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+    ul { padding-left: 15px; color: #334155; }
+    li { margin-bottom: 3px; }
+    .problems {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .prob-item {
+      background: #F1F5F9;
+      border-left: 3px solid #0B132B;
+      padding: 7px 10px;
+      border-radius: 0 6px 6px 0;
+    }
+    .prob-item strong { color: #0B132B; display: block; font-size: 10.5px; }
+    .prob-item span { color: #334155; font-size: 10px; }
+    .footer {
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px solid #CBD5E1;
+      display: flex;
+      justify-content: space-between;
+      font-size: 9.5px;
+      color: #475569;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span class="badge">Jury Presentation Brief • BNS / BNSS / BSA 2023</span>
+    <h1>NyayaMitra — Unified Civic Legal-Tech Platform</h1>
+    <p>Connecting Citizens, Bar Council Verified Advocates, and Police Officers on one transparent, 4-language digital infrastructure (English, ಕನ್ನಡ, తెలుగు, हिन्दी).</p>
+  </div>
+
+  <div class="section-title">1. What NyayaMitra Does</div>
+  <div class="overview">
+    <strong>NyayaMitra</strong> bridges the gap between citizens seeking legal help, verified advocates, and law enforcement. Citizens can structure their legal issue, find verified or Pro Bono lawyers, track case milestones with escrow protection, and securely share encrypted documents—while advocates and police officers coordinate drafts, FIRs, and BNSS notices in real time.
+  </div>
+
+  <div class="section-title">2. Three Role-Based Portals</div>
+  <div class="grid">
+    <div class="card">
+      <h3>1. Citizen Portal <span class="tag">Public Access</span></h3>
+      <ul>
+        <li><strong>AI Legal Triage:</strong> Structures issues into a copyable Case Brief with BNS/BNSS rights &amp; clear non-advice disclaimer.</li>
+        <li><strong>Smart Lawyer Discovery:</strong> Filter by specialization, city, language, fee, &amp; <em>Pro Bono / Free Aid</em>; book 15-min slots.</li>
+        <li><strong>Cases &amp; Escrow:</strong> 5-stage live timeline, synced counsel notes, and milestone fee release.</li>
+        <li><strong>Encrypted Vault:</strong> Per-file <em>Shared / Private</em> toggle, Plain-English Jargon Translator, &amp; NDA/Rental drafts.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>2. Advocate Workspace <span class="tag">Bar Verified</span></h3>
+      <ul>
+        <li><strong>Consultation Requests:</strong> Accept or decline incoming citizen briefs with slot &amp; language details.</li>
+        <li><strong>Case Studio &amp; Drafting:</strong> Update case stages &amp; notes (synced live to Citizen Portal) and generate Bail, Notice, &amp; Vakalatnama drafts.</li>
+        <li><strong>Vault &amp; Contract Sign-Off:</strong> Verify shared client documents (respecting Private locks) and preview/approve contracts.</li>
+        <li><strong>Court Cause List:</strong> Track upcoming hearings by priority.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>3. Police Portal <span class="tag">Enforcement</span></h3>
+      <ul>
+        <li><strong>Digital FIR &amp; Zero-FIR Tracker:</strong> Search/filter FIRs, register new BNSS Sec. 173 Zero-FIRs, and update stages.</li>
+        <li><strong>BNS/BNSS 2023 Reference:</strong> Search offenses with interactive compliance checklists &amp; progress counters.</li>
+        <li><strong>Digital Notice Dispatch:</strong> Issue &amp; log BNSS Sec. 35(3), 179, and 94 appearance notices with advocate linking.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>4. Trust, Safety &amp; SOS <span class="tag">Platform-Wide</span></h3>
+      <ul>
+        <li><strong>Immutable Audit Trail:</strong> Logs every upload, access toggle, verification, FIR update, and escrow release.</li>
+        <li><strong>Live Notifications:</strong> Cross-portal alert bell with unread badge and mark-all-read support.</li>
+        <li><strong>Emergency SOS:</strong> One-tap access to 112 (Police), 15100 (NALSA), 1930 (Cybercrime), 181 (Women) + Duty Advocate dispatch.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-title">3. Key Problems Solved</div>
+  <div class="problems">
+    <div class="prob-item">
+      <strong>Confidentiality &amp; Privacy</strong>
+      <span>Per-document Shared/Private access lock + AES-256 Vault + visible Audit Trail.</span>
+    </div>
+    <div class="prob-item">
+      <strong>Legal Liability &amp; Accuracy</strong>
+      <span>Clear AI disclaimer, Part A/B separation, &amp; mandatory Advocate Sign-Off on drafts.</span>
+    </div>
+    <div class="prob-item">
+      <strong>Cost &amp; Language Barriers</strong>
+      <span>4-language UI, Pro Bono filter, 15-min discovery calls, &amp; Plain-English summaries.</span>
+    </div>
+    <div class="prob-item">
+      <strong>Multi-Party Coordination</strong>
+      <span>Live sync across Citizen timelines, Advocate notes/approvals, and Police FIR/notices.</span>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>NyayaMitra • Civic Legal-Tech Prototype</span>
+    <span>Helplines: Police 112 • NALSA 15100 • Cybercrime 1930</span>
+  </div>
+</body>
+</html>

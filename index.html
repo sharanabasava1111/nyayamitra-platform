@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NyayaMitra (न्यायमित्र / ನ್ಯಾಯಮಿತ್ರ / న్యాయమిత్ర) — Unified Legal-Tech Platform</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/nyayamitra-logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body class="min-h-screen flex flex-col text-[#0B132B]">
+
+  <!-- Global Persistent Top Navigation Bar -->
+  <header class="sticky top-0 z-40 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-3 cursor-pointer" data-nav-view="auth">
+        <img src="./assets/nyayamitra-logo.svg" alt="NyayaMitra Logo" class="w-10 h-10 rounded-xl shadow-md ring-1 ring-amber-400/50 shrink-0">
+        <div>
+          <span class="text-lg font-extrabold tracking-tight text-white block leading-none" data-i18n="brandName">NyayaMitra</span>
+          <span class="text-[11px] font-semibold text-amber-300 hidden sm:block mt-0.5" data-i18n="brandTagline">Unified Civic Legal-Tech Platform</span>
+        </div>
+      </div>
+
+      <!-- Quick Role Switcher Pills (Desktop) -->
+      <nav class="hidden lg:flex items-center gap-1 bg-white/10 p-1 rounded-xl border border-white/15">
+        <button data-nav-view="auth" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all duration-200" data-i18n="navHome">Login Portal</button>
+        <button data-nav-view="client" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all duration-200" data-i18n="navClient">Citizen Portal</button>
+        <button data-nav-view="lawyer" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all duration-200" data-i18n="navLawyer">Advocate Workspace</button>
+        <button data-nav-view="police" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all duration-200" data-i18n="navPolice">Police Portal</button>
+      </nav>
+
+      <!-- Right Controls: 4-Language Toggle + Notifications + Audit + User CTA -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <!-- 4-Language Toggle Switcher -->
+        <div class="inline-flex items-center bg-white border border-amber-400/40 rounded-xl p-0.5 shadow-sm" role="group" aria-label="Language Switcher">
+          <button data-lang-btn="en" class="px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold transition-all duration-150">EN</button>
+          <button data-lang-btn="kn" class="px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold transition-all duration-150">ಕನ್ನಡ</button>
+          <button data-lang-btn="te" class="px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold transition-all duration-150">తెలుగు</button>
+          <button data-lang-btn="hi" class="px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold transition-all duration-150">हिन्दी</button>
+        </div>
+
+        <!-- Audit Log & Security Trail Button -->
+        <button id="nav-audit-btn" type="button" title="Security & Audit Log" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-amber-300 transition shadow-sm" aria-label="Security Audit Log">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+          </svg>
+        </button>
+
+        <!-- Notifications Bell -->
+        <button id="nav-notif-btn" type="button" title="Notifications" class="relative p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white transition shadow-sm" aria-label="Notifications">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+          </svg>
+          <span id="nav-notif-badge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center shadow">0</span>
+        </button>
+
+        <span id="nav-user-pill" class="hidden md:inline-flex items-center px-2.5 py-1 rounded-lg bg-amber-400/20 border border-amber-400/40 text-amber-200 text-xs font-semibold"></span>
+
+        <button id="nav-signout-btn" class="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition shadow-sm shrink-0" data-i18n="navSignIn">Sign In</button>
+      </div>
+    </div>
+
+    <!-- Mobile Quick Role Switcher Bar -->
+    <div class="lg:hidden border-t border-white/15 bg-[#091128]/95 px-4 py-2 flex items-center gap-1.5 overflow-x-auto">
+      <button data-nav-view="auth" class="px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap transition-all duration-200" data-i18n="navHome">Login Portal</button>
+      <button data-nav-view="client" class="px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap transition-all duration-200" data-i18n="navClient">Citizen Portal</button>
+      <button data-nav-view="lawyer" class="px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap transition-all duration-200" data-i18n="navLawyer">Advocate Workspace</button>
+      <button data-nav-view="police" class="px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap transition-all duration-200" data-i18n="navPolice">Police Portal</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1">
+    <!-- 1. Split-Screen Authentication & Login Portal -->
+    <section id="view-auth" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Left Hero Panel -->
+        <div class="lg:col-span-6 civic-grid-bg rounded-3xl p-8 sm:p-10 text-white flex flex-col justify-between shadow-2xl border border-slate-800">
+          <div class="space-y-6">
+            <div class="flex items-center justify-between gap-4">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-semibold">
+                <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                <span data-i18n="authHeroBadge">BNS & BNSS 2023 Compliant Platform</span>
+              </span>
+              <img src="./assets/nyayamitra-logo.svg" alt="NyayaMitra Emblem" class="w-16 h-16 rounded-2xl shadow-lg shrink-0">
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight" data-i18n="authHeroTitle">
+              Justice Accessible. Rights Protected. Enforcement Coordinated.
+            </h1>
+
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed" data-i18n="authHeroDesc">
+              Connecting citizens, verified Bar Council advocates, and law enforcement officers on one transparent, multilingual digital infrastructure.
+            </p>
+
+            <!-- Compact Verified Advocate Trust Strip -->
+            <div class="flex items-center gap-3 pt-2">
+              <div class="flex -space-x-2.5">
+                <img src="./assets/advocate-1.jpg" alt="Advocate" class="w-9 h-9 rounded-full object-cover ring-2 ring-slate-900">
+                <img src="./assets/advocate-2.jpg" alt="Advocate" class="w-9 h-9 rounded-full object-cover ring-2 ring-slate-900">
+                <img src="./assets/advocate-3.jpg" alt="Advocate" class="w-9 h-9 rounded-full object-cover ring-2 ring-slate-900">
+              </div>
+              <p class="text-xs text-slate-300">Trusted by <strong class="text-white">Bar Council Advocates</strong> across Karnataka, Telangana & Delhi</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 pt-8 mt-8 border-t border-white/10">
+            <div>
+              <p class="text-2xl font-extrabold text-amber-400">1,420+</p>
+              <p class="text-xs text-slate-300 mt-0.5" data-i18n="authStat1Label">Verified Advocates</p>
+            </div>
+            <div>
+              <p class="text-2xl font-extrabold text-white">318</p>
+              <p class="text-xs text-slate-300 mt-0.5" data-i18n="authStat2Label">Police Stations Linked</p>
+            </div>
+            <div>
+              <p class="text-2xl font-extrabold text-emerald-400">4</p>
+              <p class="text-xs text-slate-300 mt-0.5" data-i18n="authStat3Label">Supported Languages</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Auth Card -->
+        <div class="lg:col-span-6 civic-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-4 mb-5">
+              <div>
+                <h2 class="text-xl font-bold text-slate-900" data-i18n="authCardTitle">Portal Authentication</h2>
+                <p class="text-xs text-slate-500 mt-0.5" data-i18n="authCardSubtitle">Select your role to sign in or register</p>
+              </div>
+              <div class="flex gap-4 text-xs">
+                <button data-auth-mode="login" class="pb-1 transition" data-i18n="authModeLogin">Sign In</button>
+                <button data-auth-mode="register" class="pb-1 transition" data-i18n="authModeRegister">Register</button>
+              </div>
+            </div>
+
+            <!-- Role Tabs (Client, Lawyer, Police) -->
+            <div class="grid grid-cols-3 gap-2 mb-5">
+              <button type="button" data-auth-role="client" class="px-3 py-2.5 rounded-xl border text-xs font-bold transition flex items-center justify-center">
+                <span data-i18n="tabClient">Client</span>
+              </button>
+              <button type="button" data-auth-role="lawyer" class="relative px-3 py-2.5 rounded-xl border text-xs font-bold transition flex flex-col items-center gap-0.5">
+                <span data-i18n="tabLawyer">Lawyer</span>
+                <span class="text-[10px] font-medium text-amber-400" data-i18n="lawyerBadge">Primary Portal</span>
+              </button>
+              <button type="button" data-auth-role="police" class="px-3 py-2.5 rounded-xl border text-xs font-bold transition flex items-center justify-center">
+                <span data-i18n="tabPolice">Police</span>
+              </button>
+            </div>
+
+            <!-- Auth Form -->
+            <form id="auth-form" class="space-y-4">
+              <div id="auth-dynamic-fields" class="space-y-4"></div>
+              <button id="auth-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold transition shadow-md">
+                Sign In to Advocate Workspace
+              </button>
+            </form>
+          </div>
+
+          <!-- Compact Quick Demo Access -->
+          <div class="mt-6 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold text-slate-600">Quick Demo:</span>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-demo-login="client" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition shadow-sm" data-i18n="demoClientBtn">
+                Citizen
+              </button>
+              <button type="button" data-demo-login="lawyer" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition shadow-sm" data-i18n="demoLawyerBtn">
+                Advocate
+              </button>
+              <button type="button" data-demo-login="police" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition shadow-sm" data-i18n="demoPoliceBtn">
+                Police
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Client Interface -->
+    <section id="view-client" class="hidden"></section>
+
+    <!-- 3. Lawyer Interface -->
+    <section id="view-lawyer" class="hidden"></section>
+
+    <!-- 4. Police Interface -->
+    <section id="view-police" class="hidden"></section>
+  </main>
+
+  <!-- Footer with Big Bold NYAYAMITRA Branding -->
+  <footer class="border-t-2 border-amber-500/50 bg-gradient-to-r from-[#091128] via-[#162447] to-[#0B132B] text-slate-300 py-8 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-4 text-center md:text-left">
+        <img src="./assets/nyayamitra-logo.svg" alt="NyayaMitra Emblem" class="w-12 h-12 rounded-2xl shadow-lg ring-1 ring-amber-400/50 shrink-0 hidden sm:block">
+        <div>
+          <p class="text-2xl sm:text-3xl font-black tracking-wider uppercase leading-none">
+            <span class="text-white">NYAYA</span><span class="text-amber-400">MITRA</span>
+          </p>
+          <p class="text-xs text-slate-300 mt-1.5">Modern Civic Legal-Tech Infrastructure (BNS / BNSS / BSA 2023) • © 2026</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-2.5 text-xs">
+        <span class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-white font-semibold">Police: <strong class="text-amber-400">112</strong></span>
+        <span class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-white font-semibold">NALSA: <strong class="text-amber-400">15100</strong></span>
+        <span class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-white font-semibold">Cybercrime: <strong class="text-amber-400">1930</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal, Chatbot & Toast Containers -->
+  <div id="modal-root"></div>
+  <div id="chatbot-root"></div>
+  <div id="toast-root" class="fixed bottom-20 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

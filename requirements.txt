@@ -1,0 +1,1 @@
+# NyayaMitra uses Python 3 standard library only (sqlite3, http.server, hashlib, secrets).
