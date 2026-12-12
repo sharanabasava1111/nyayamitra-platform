@@ -87,18 +87,175 @@ export function getRoleSession(role) {
   return APP_STATE.sessions?.[role] || null;
 }
 
+const DEFAULT_LOCAL_USERS = [
+  { id: "usr-client-1", role: "client", name: "Arjun Hegde", identifier: "+91 98450 11223", password: "Citizen@123", barId: "", stationCode: "", location: "Bengaluru, Karnataka", badge: "Verified Citizen" },
+  { id: "usr-lawyer-1", role: "lawyer", name: "Adv. Kavya Deshmukh", identifier: "kavya.deshmukh@barcouncil.in", password: "Advocate@123", barId: "KAR/1234/2022", stationCode: "", location: "High Court of Karnataka", badge: "Bar Council Verified" },
+  { id: "usr-police-1", role: "police", name: "Inspector Rajeshwari K.", identifier: "sho.indiranagar@ksp.gov.in", password: "Police@123", barId: "", stationCode: "KA-BLR-IND-04", location: "Indiranagar PS, Bengaluru", badge: "Station House Officer" }
+];
+
+function getLocalUsers() {
+  const saved = JSON.parse(localStorage.getItem("nyayamitra_local_users") || "null");
+  if (Array.isArray(saved) && saved.length > 0) return saved;
+  localStorage.setItem("nyayamitra_local_users", JSON.stringify(DEFAULT_LOCAL_USERS));
+  return [...DEFAULT_LOCAL_USERS];
+}
+
+function getLocalNocs() {
+  const saved = JSON.parse(localStorage.getItem("nyayamitra_local_nocs") || "null");
+  if (Array.isArray(saved)) return saved;
+  const seed = [
+    { id: "NOC-101", ownerRole: "client", issuerName: "Arjun Hegde", caseRef: "NM-2026-409", nocType: "Zero-Leakage Data Consent NOC", recipientRole: "Advocate Only", maskedId: "XXXX-XXXX-1223", zeroLeakPledge: true, status: "Active • Zero-Leakage", createdAt: "Today, 10:30 AM" },
+    { id: "NOC-201", ownerRole: "lawyer", issuerName: "Adv. Kavya Deshmukh", caseRef: "NM-2026-409", nocType: "Client Confidentiality & Non-Disclosure NOC", recipientRole: "Client Only", maskedId: "XXXX-XXXX-1234", zeroLeakPledge: true, status: "Active • Zero-Leakage", createdAt: "Today, 11:00 AM" },
+    { id: "NOC-301", ownerRole: "police", issuerName: "Inspector Rajeshwari K.", caseRef: "KA-IND-0184/2026", nocType: "Case Transfer & Custody Non-Leakage NOC", recipientRole: "Court / Duty Counsel", maskedId: "XXXX-XXXX-IND4", zeroLeakPledge: true, status: "Active • Zero-Leakage", createdAt: "Today, 11:20 AM" }
+  ];
+  localStorage.setItem("nyayamitra_local_nocs", JSON.stringify(seed));
+  return seed;
+}
+
+function localChatReply(msg) {
+  const q = (msg || "").toLowerCase();
+  const c = APP_STATE.clientCases.find((x) => q.includes(x.id.toLowerCase()));
+  if (c) {
+    const stage = c.steps[c.currentStep - 1] || "Active";
+    return `**Case ${c.id}** — ${c.title}\n• **Stage:** ${stage} (${c.currentStep}/${c.steps.length})\n• **Counsel:** ${c.assignedLawyer}\n• **Next Hearing:** ${c.nextHearing}\n• **Note:** ${c.notes}`;
+  }
+  if (q.includes("zero fir") || q.includes("fir")) return "Under **BNSS Sec. 173**, you can file a **Zero FIR** at any police station regardless of jurisdiction. Police can log it in **Police Portal → + Register FIR / Zero-FIR**.";
+  if (q.includes("upi") || q.includes("fraud") || q.includes("cyber") || q.includes("1930")) return "For **UPI / Cyber Fraud**, call **1930** immediately, preserve UTR/SMS logs for **BSA Sec. 63**, and use **Citizen Portal → AI Legal Triage** to brief a Cybercrime Advocate.";
+  if (q.includes("escrow") || q.includes("fee")) return "**Milestone Escrow** splits fees into stages. You only release unlocked milestones in **Citizen Portal → My Cases & Escrow**.";
+  if (q.includes("pro bono") || q.includes("free") || q.includes("nalsa")) return "Toggle **Pro Bono / Free Aid** in **Citizen Portal → Find a Lawyer**, or call **NALSA 15100**.";
+  if (q.includes("login") || q.includes("password") || q.includes("register")) return "Use **Client** (`+91 98450 11223` / `Citizen@123`), **Lawyer** (`kavya.deshmukh@barcouncil.in` / `KAR/1234/2022` / `Advocate@123`), or **Police** (`sho.indiranagar@ksp.gov.in` / `KA-BLR-IND-04` / `Police@123`).";
+  return "I can help with **Zero FIR (BNSS 173)**, **UPI Fraud (1930)**, **Escrow**, **Pro Bono**, **Vault Privacy**, or **Login/Reset**. Ask any question!";
+}
+
+function localApiFallback(path, options = {}, role = null) {
+  const method = (options.method || "GET").toUpperCase();
+  const body = options.body ? JSON.parse(options.body) : {};
+  const users = getLocalUsers();
+
+  if (path === "/api/auth/demo" && method === "POST") {
+    const u = users.find((x) => x.role === body.role);
+    if (!u) throw new Error("Demo user not found.");
+    const { password, ...safeUser } = u;
+    return { token: `local-${u.role}-${Date.now()}`, user: safeUser };
+  }
+
+  if (path === "/api/auth/login" && method === "POST") {
+    const u = users.find((x) => x.role === body.role && x.identifier.toLowerCase() === (body.identifier || "").toLowerCase());
+    if (!u || u.password !== body.password) throw new Error("Invalid credentials for the selected role.");
+    if (u.role === "lawyer" && body.barId && u.barId !== body.barId.toUpperCase()) throw new Error("Bar Council ID does not match.");
+    if (u.role === "police" && body.stationCode && u.stationCode !== body.stationCode.toUpperCase()) throw new Error("Station Code does not match.");
+    const { password, ...safeUser } = u;
+    return { token: `local-${u.role}-${Date.now()}`, user: safeUser };
+  }
+
+  if (path === "/api/auth/register" && method === "POST") {
+    if (!body.name || !body.identifier || (body.password || "").length < 4) throw new Error("Name, identifier, and password (min 4 chars) are required.");
+    if (users.some((x) => x.role === body.role && x.identifier.toLowerCase() === body.identifier.toLowerCase())) {
+      throw new Error(`An account with ${body.identifier} already exists for ${body.role}.`);
+    }
+    const badges = { lawyer: "Bar Council Verified", client: "Verified Citizen", police: "Station House Officer" };
+    const newUser = {
+      id: `usr-${body.role}-${Date.now()}`,
+      role: body.role,
+      name: body.name,
+      identifier: body.identifier,
+      password: body.password,
+      barId: body.barId || "",
+      stationCode: body.stationCode || "",
+      location: body.role === "police" ? `Station ${body.stationCode}` : "India",
+      badge: badges[body.role] || "Verified"
+    };
+    users.push(newUser);
+    localStorage.setItem("nyayamitra_local_users", JSON.stringify(users));
+    const { password, ...safeUser } = newUser;
+    return { token: `local-${newUser.role}-${Date.now()}`, user: safeUser };
+  }
+
+  if (path === "/api/auth/me") {
+    const sess = role ? APP_STATE.sessions?.[role] : null;
+    if (sess?.user) return { user: sess.user };
+    throw new Error("Not authenticated");
+  }
+
+  if (path === "/api/auth/forgot" && method === "POST") {
+    const u = users.find((x) => x.role === body.role && x.identifier.toLowerCase() === (body.identifier || "").toLowerCase());
+    if (!u) throw new Error(`No ${body.role} account found for ${body.identifier}.`);
+    const code = String(Math.floor(100000 + Math.random() * 900000));
+    localStorage.setItem(`nyayamitra_rst_${body.role}_${body.identifier.toLowerCase()}`, code);
+    return { ok: true, supportPhone: "8660028514", resetCode: code };
+  }
+
+  if (path === "/api/auth/reset-password" && method === "POST") {
+    const expected = localStorage.getItem(`nyayamitra_rst_${body.role}_${(body.identifier || "").toLowerCase()}`);
+    if (!expected || expected !== body.code) throw new Error("Invalid or expired reset code.");
+    const u = users.find((x) => x.role === body.role && x.identifier.toLowerCase() === (body.identifier || "").toLowerCase());
+    if (u) {
+      u.password = body.newPassword;
+      localStorage.setItem("nyayamitra_local_users", JSON.stringify(users));
+    }
+    return { ok: true };
+  }
+
+  if (path === "/api/noc" && method === "GET") {
+    const activeRole = role || APP_STATE.user?.role || "client";
+    return { nocs: getLocalNocs().filter((n) => n.ownerRole === activeRole) };
+  }
+
+  if (path === "/api/noc" && method === "POST") {
+    const activeRole = role || APP_STATE.user?.role || "client";
+    const tail = (body.rawId || "").slice(-4) || "0000";
+    const maskedId = `XXXX-XXXX-${tail}`;
+    const noc = {
+      id: `NOC-${Math.floor(200 + Math.random() * 799)}`,
+      ownerRole: activeRole,
+      issuerName: APP_STATE.user?.name || activeRole,
+      caseRef: body.caseRef || "NM-2026-409",
+      nocType: body.nocType || "Zero-Leakage Data Consent NOC",
+      recipientRole: body.recipientRole || "Authorized Counsel Only",
+      maskedId,
+      zeroLeakPledge: true,
+      status: "Active • Zero-Leakage",
+      createdAt: "Just now"
+    };
+    const all = getLocalNocs();
+    all.unshift(noc);
+    localStorage.setItem("nyayamitra_local_nocs", JSON.stringify(all));
+    return { id: noc.id, maskedId };
+  }
+
+  if (path === "/api/chat" && method === "POST") {
+    return { reply: localChatReply(body.message) };
+  }
+
+  if (path === "/api/bootstrap") {
+    return {};
+  }
+
+  return { ok: true };
+}
+
 export async function apiRequest(path, options = {}, role = null) {
   const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
   const token = role ? APP_STATE.sessions?.[role]?.token : APP_STATE.token;
   if (token) {
     headers.Authorization = `Bearer ${token}`;
   }
-  const res = await fetch(path, { ...options, headers });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    throw new Error(data.error || `Request failed (${res.status})`);
+  try {
+    const res = await fetch(path, { ...options, headers });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      if ([404, 502, 503, 504].includes(res.status)) {
+        return localApiFallback(path, options, role);
+      }
+      throw new Error(data.error || `Request failed (${res.status})`);
+    }
+    return data;
+  } catch (err) {
+    if (err instanceof TypeError || /Failed to fetch|NetworkError/i.test(err.message)) {
+      return localApiFallback(path, options, role);
+    }
+    throw err;
   }
-  return data;
 }
 
 export async function hydrateFromBackend() {
